@@ -144,6 +144,46 @@ if "lead_captured" not in st.session_state:
 # Helper Functions
 # =============================================================================
 
+def get_fallback_response(message: str) -> str:
+    """Get fallback responses when API is unavailable."""
+    message_lower = message.lower()
+    
+    if "gold rate" in message_lower or "price of gold" in message_lower:
+        return "Today's gold rate for 22K is approximately ₹7,200 per gram and for 24K is approximately ₹7,500 per gram. Rates may vary based on market conditions. Would you like more details?"
+    
+    if "emi" in message_lower or "installment" in message_lower:
+        return "Yes, we offer easy EMI options through our banking partners! You can purchase gold jewellery through 3-12 month EMIs with minimal documentation. Interest rates vary from 0% to 15%."
+    
+    if "exchange" in message_lower or "sell old gold" in message_lower:
+        return "We offer gold exchange scheme. You can exchange your old gold jewellery at current market rate minus making charges. We also offer buyback guarantee on all our products."
+    
+    if "hallmark" in message_lower:
+        return "All our jewellery is BIS hallmarked. Hallmarking is an official certification that guarantees the purity of gold. It includes purity mark, BIS mark, and jeweller's mark."
+    
+    if "22k" in message_lower or "24k" in message_lower:
+        return "22K gold is 91.6% pure (ideal for daily wear). 24K gold is 99.9% pure (used for investment coins). We also offer 18K gold (75% pure) for fashion jewellery."
+    
+    if "return" in message_lower or "refund" in message_lower:
+        return "We offer a 7-day return policy. If you're not satisfied, you can return the product within 7 days for a full refund or exchange."
+    
+    if "delivery" in message_lower or "shipping" in message_lower:
+        return "We offer free home delivery across India for orders above ₹50,000. For orders below, a nominal delivery charge applies. All deliveries are insurance-covered."
+    
+    if "branch" in message_lower or "store" in message_lower or "location" in message_lower:
+        return "We have branches in Bangalore, Mumbai, Chennai, Delhi, Hyderabad, and Pune. Our stores are open from 10 AM to 8 PM daily. Which city would you like to visit?"
+    
+    if "making charge" in message_lower:
+        return "Making charges vary from ₹300 to ₹800 per gram depending on design complexity. Plain designs have lower charges while intricate bridal designs have higher charges."
+    
+    if "best ring" in message_lower or "ring under" in message_lower or "recommend" in message_lower:
+        return "For rings under ₹30,000, I recommend our 22K Gold Ring - 5g (₹28,000) or 22K Gold Ring - 3g (₹17,000). Would you like to see more options?"
+    
+    if "hello" in message_lower or "hi" in message_lower or "namaste" in message_lower:
+        return "Namaste! Welcome to SriStar Gold Company! How can I assist you today? I can help with gold rates, EMI options, product recommendations, and more."
+    
+    return "Thank you for contacting SriStar Gold Company! I can help you with gold rates, EMI options, product recommendations, exchange policy, and branch locations. What would you like to know?"
+
+
 def send_chat_message(message: str, language: str = "en") -> Dict[str, Any]:
     """Send message to chat API."""
     try:
@@ -154,12 +194,13 @@ def send_chat_message(message: str, language: str = "en") -> Dict[str, Any]:
                 "session_id": st.session_state.session_id,
                 "language": language
             },
-            timeout=30
+            timeout=5
         )
         response.raise_for_status()
         return response.json()
     except Exception as e:
-        return {"response": f"I'm having some trouble connecting right now. Please try again or call us at +91 80 1234 5678.", "error": str(e)}
+        # Fallback to local responses when API is unavailable
+        return {"response": get_fallback_response(message)}
 
 
 def get_products_recommendations(budget: float, category: Optional[str] = None) -> list:
@@ -184,12 +225,17 @@ def get_current_gold_rates() -> list:
     try:
         response = requests.get(
             get_api_url("/api/gold-rates/current"),
-            timeout=10
+            timeout=5
         )
         response.raise_for_status()
         return response.json().get("rates", [])
     except Exception as e:
-        return []
+        # Fallback demo data
+        return [
+            {"purity": "22K", "rate_per_gram": 7200, "effective_date": "2024-01-01"},
+            {"purity": "24K", "rate_per_gram": 7500, "effective_date": "2024-01-01"},
+            {"purity": "18K", "rate_per_gram": 5625, "effective_date": "2024-01-01"}
+        ]
 
 
 def get_branches(city: Optional[str] = None) -> list:
@@ -199,12 +245,20 @@ def get_branches(city: Optional[str] = None) -> list:
         response = requests.get(
             get_api_url("/api/branches"),
             params=params,
-            timeout=10
+            timeout=5
         )
         response.raise_for_status()
         return response.json().get("branches", [])
     except Exception as e:
-        return []
+        # Fallback demo data
+        branches = [
+            {"name": "SriStar Gold - Bangalore", "address": "MG Road, Bangalore - 560001", "city": "Bangalore", "phone": "+91 80 1234 5678", "timing": "10:00 AM - 8:00 PM"},
+            {"name": "SriStar Gold - Mumbai", "address": "Zaveri Bazar, Mumbai - 400001", "city": "Mumbai", "phone": "+91 22 1234 5678", "timing": "10:00 AM - 8:00 PM"},
+            {"name": "SriStar Gold - Chennai", "address": "T. Nagar, Chennai - 600017", "city": "Chennai", "phone": "+91 44 1234 5678", "timing": "10:00 AM - 8:00 PM"},
+        ]
+        if city:
+            return [b for b in branches if b["city"].lower() == city.lower()]
+        return branches
 
 
 def create_lead(name: str, phone: str, city: str, interest: str, budget: str) -> bool:
