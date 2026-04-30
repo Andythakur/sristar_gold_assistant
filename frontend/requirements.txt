@@ -1,0 +1,23 @@
+# SriStar Gold AI Assistant - Frontend Requirements
+# Install with: pip install -r requirements.txt
+
+# Streamlit
+streamlit==1.29.0
+streamlit-chat==0.1.1
+streamlit-extras==0.3.2
+
+# HTTP Requests
+requests==2.31.0
+httpx==0.26.0
+
+# Data Handling
+pandas==2.1.4
+numpy==1.26.3
+
+# UI Components
+markdown==3.5.2
+
+# Utilities
+python-dotenv==1.0.0
+validators==0.22.0
+phonenumbers==8.13.27

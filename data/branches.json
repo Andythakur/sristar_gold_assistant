@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "name": "SriStar Gold - Bangalore",
+    "address": "No. 123, MG Road, Bangalore - 560001",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "phone": "+91 80 1234 5678",
+    "timing": "10:00 AM - 8:00 PM",
+    "latitude": 12.9716,
+    "longitude": 77.5946
+  },
+  {
+    "id": 2,
+    "name": "SriStar Gold - Mumbai",
+    "address": "Zaveri Bazar, Kalbadevi Road, Mumbai - 400001",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "phone": "+91 22 1234 5678",
+    "timing": "10:00 AM - 8:00 PM",
+    "latitude": 18.9750,
+    "longitude": 72.8258
+  },
+  {
+    "id": 3,
+    "name": "SriStar Gold - Chennai",
+    "address": "Usman Road, T. Nagar, Chennai - 600017",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "phone": "+91 44 1234 5678",
+    "timing": "10:00 AM - 8:00 PM",
+    "latitude": 13.0524,
+    "longitude": 80.2508
+  },
+  {
+    "id": 4,
+    "name": "SriStar Gold - Hyderabad",
+    "address": "Jubilee Hills, Hyderabad - 500033",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "phone": "+91 40 1234 5678",
+    "timing": "10:00 AM - 8:00 PM",
+    "latitude": 17.4300,
+    "longitude": 78.4089
+  },
+  {
+    "id": 5,
+    "name": "SriStar Gold - Delhi",
+    "address": "Chandni Chowk, Delhi - 110006",
+    "city": "Delhi",
+    "state": "Delhi",
+    "phone": "+91 11 1234 5678",
+    "timing": "10:00 AM - 8:00 PM",
+    "latitude": 28.6500,
+    "longitude": 77.2300
+  },
+  {
+    "id": 6,
+    "name": "SriStar Gold - Pune",
+    "address": "Koregaon Park, Pune - 411001",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "phone": "+91 20 1234 5678",
+    "timing": "10:00 AM - 8:00 PM",
+    "latitude": 18.5204,
+    "longitude": 73.8567
+  }
+]

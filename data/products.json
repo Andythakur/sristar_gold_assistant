@@ -1,0 +1,119 @@
+[
+  {
+    "id": 1,
+    "name": "24K Gold Coin - 1g",
+    "category": "coin",
+    "purity": "24K",
+    "weight_grams": 1,
+    "total_price": 7500,
+    "description": "Pure 24K gold coin for investment"
+  },
+  {
+    "id": 2,
+    "name": "24K Gold Coin - 5g",
+    "category": "coin",
+    "purity": "24K",
+    "weight_grams": 5,
+    "total_price": 37500,
+    "description": "Pure 24K gold coin for investment"
+  },
+  {
+    "id": 3,
+    "name": "24K Gold Coin - 10g",
+    "category": "coin",
+    "purity": "24K",
+    "weight_grams": 10,
+    "total_price": 75000,
+    "description": "Pure 24K gold coin for investment"
+  },
+  {
+    "id": 4,
+    "name": "22K Gold Chain - 15g",
+    "category": "chain",
+    "purity": "22K",
+    "weight_grams": 15,
+    "total_price": 85000,
+    "description": "Elegant 22K gold chain"
+  },
+  {
+    "id": 5,
+    "name": "22K Gold Chain - 25g",
+    "category": "chain",
+    "purity": "22K",
+    "weight_grams": 25,
+    "total_price": 140000,
+    "description": "Premium 22K gold chain"
+  },
+  {
+    "id": 6,
+    "name": "22K Gold Chain - 50g",
+    "category": "chain",
+    "purity": "22K",
+    "weight_grams": 50,
+    "total_price": 280000,
+    "description": "Luxury 22K gold chain"
+  },
+  {
+    "id": 7,
+    "name": "22K Gold Ring - 3g",
+    "category": "ring",
+    "purity": "22K",
+    "weight_grams": 3,
+    "total_price": 17000,
+    "description": "Classic 22K gold ring"
+  },
+  {
+    "id": 8,
+    "name": "22K Gold Ring - 5g",
+    "category": "ring",
+    "purity": "22K",
+    "weight_grams": 5,
+    "total_price": 28000,
+    "description": "Designer 22K gold ring"
+  },
+  {
+    "id": 9,
+    "name": "24K Gold Ring - 4g",
+    "category": "ring",
+    "purity": "24K",
+    "weight_grams": 4,
+    "total_price": 30000,
+    "description": "Pure 24K gold ring"
+  },
+  {
+    "id": 10,
+    "name": "22K Gold Bangle - 20g",
+    "category": "bangle",
+    "purity": "22K",
+    "weight_grams": 20,
+    "total_price": 112000,
+    "description": "Traditional 22K gold bangle"
+  },
+  {
+    "id": 11,
+    "name": "22K Gold Bangle - 40g",
+    "category": "bangle",
+    "purity": "22K",
+    "weight_grams": 40,
+    "total_price": 224000,
+    "description": "Premium 22K gold bangle"
+  },
+  {
+    "id": 12,
+    "name": "22K Bridal Necklace Set",
+    "category": "bridal",
+    "purity": "22K",
+    "weight_grams": 50,
+    "total_price": 350000,
+    "description": "Exquisite bridal necklace set"
+  },
+  {
+    "id": 13,
+    "name": "22K Bridal Full Set",
+    "category": "bridal",
+    "purity": "22K",
+    "weight_grams": 100,
+    "total_price": 700000,
+    "description": "Complete bridal jewellery set"
+  }
+]
